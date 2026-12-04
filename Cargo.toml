@@ -1,6 +1,6 @@
 [package]
 name = "laravel-notification-channels"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
@@ -32,17 +32,17 @@ postgres = ["laravel-rust/database-postgres"]
 mysql = ["laravel-rust/database-mysql"]
 
 [dependencies]
-laravel-rust = { version = ">=0.2, <1", default-features = false }
+laravel-rust = { version = "0.2", default-features = false }
 base64ct = { version = "1.8", features = ["alloc"], optional = true }
 http = { version = "1", optional = true }
-laravel-firebase = { version = "0.1", optional = true }
+laravel-firebase = { version = "0.2", optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 thiserror = "2"
 web-push-native = { version = "0.5", optional = true }
 
 [dev-dependencies]
-laravel-rust = { version = ">=0.2, <1", default-features = false, features = ["database", "database-sqlite"] }
+laravel-rust = { version = "0.2", default-features = false, features = ["database", "database-sqlite"] }
 base64ct = { version = "1.8", features = ["alloc"] }
 web-push-native = "0.5"
 

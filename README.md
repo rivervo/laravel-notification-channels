@@ -12,7 +12,7 @@
 - [Firebase Cloud Messaging](#firebase-cloud-messaging)
 - [Testing](#testing)
 - [Differences from PHP](#differences-from-php)
-- [Not yet ported (planned for 0.2)](#not-yet-ported-planned-for-02)
+- [Not yet ported (planned for a later release)](#not-yet-ported-planned-for-a-later-release)
 - [License](#license)
 
 ## Installation
@@ -25,7 +25,7 @@ All four channels are on by default. To compile only the ones you use, turn the 
 
 ```toml
 [dependencies]
-laravel-notification-channels = { version = "0.1", default-features = false, features = ["telegram", "twilio"] }
+laravel-notification-channels = { version = "0.2", default-features = false, features = ["telegram", "twilio"] }
 ```
 
 | Feature | Channel | Ports |
@@ -249,7 +249,7 @@ cargo test --features sqlite
 - **FCM `usingClient`** is `using_project(name)`, because a queued message can't hold a client.
 - **Booleans** in Telegram requests are sent as `1`/`0`, as PHP's form encoding does.
 
-## Not yet ported (planned for 0.2)
+## Not yet ported (planned for a later release)
 
 - **Web Push**: `DeclarativeWebPushMessage`, the legacy `aesgcm` content encoding (such subscriptions get a `NotificationFailed` event), `VAPID_PEM_FILE`, automatic payload padding (`WEBPUSH_AUTOMATIC_PADDING`), a custom table or connection (`WEBPUSH_DB_TABLE`, `WEBPUSH_DB_CONNECTION`), and `client_options`.
 - **Telegram**: `TelegramPoll`, `TelegramContact`, `TelegramVenue`, `TelegramDice`, `TelegramMediaGroup`, `TelegramRichMessage` and its drafts, `TelegramUpdates`, the `Telegram` client facade for calling the Bot API directly, `view()` templates, `onError` callbacks, the `services.telegram.http` options, and the rarer shared setters (`business_connection_id`, `message_effect_id`, `allow_paid_broadcast`, and the like, available through `options`).

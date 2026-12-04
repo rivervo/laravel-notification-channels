@@ -4,6 +4,11 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## Unreleased
 
+## 0.2.0 — 2026-12-04
+
+- Requires laravel-rust 0.2 (`laravel-rust = "0.2"`): the provider declares the Web Push migration with `laravel::db::migrations!` at module level, as 0.2 requires. Support laravel-rust 0.2, thanks @MElkmeshi, #1. See laravel-rust's upgrade guide for the application side (sticky connections by default, `first_or_create` / `update_or_create` read from the writer).
+- The `fcm` feature uses laravel-firebase 0.2 (`laravel-firebase = "0.2"`).
+
 ## 0.1.0 — 2026-12-02
 
 First release, with four channels behind Cargo features:
