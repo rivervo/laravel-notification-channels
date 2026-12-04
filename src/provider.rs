@@ -5,6 +5,8 @@ use laravel::config::{Config, Env};
 use laravel::container::Registrar;
 use laravel::foundation::ServiceProvider;
 
+laravel::db::migrations!(fn migrations = "database/migrations");
+
 /// Registers the channels' configuration and, with the `webpush` feature, the
 /// `push_subscriptions` migration and the `webpush:vapid` command. The channels themselves are
 /// registered with the queue by their `#[notification::channel]` attribute.
@@ -26,7 +28,7 @@ impl ServiceProvider for NotificationChannelsServiceProvider {
     fn register(&self, app: &mut Registrar) {
         #[cfg(feature = "webpush")]
         {
-            app.migrations().add(laravel::db::migrations!("database/migrations"));
+            app.migrations().add(migrations());
             app.commands().add::<crate::webpush::VapidKeysGenerate>();
         }
         let _ = app;

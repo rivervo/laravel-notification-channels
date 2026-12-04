@@ -20,6 +20,8 @@ use serde_json::{Value, json};
 use web_push_native::p256::SecretKey;
 use web_push_native::p256::elliptic_curve::sec1::ToEncodedPoint as _;
 
+laravel::db::migrations!(fn test_migrations = "tests/database/migrations");
+
 #[model]
 pub struct User {
     pub id: i64,
@@ -70,7 +72,7 @@ fn create_app() -> Application {
         .with_providers(|providers| {
             providers.add(NotificationChannelsServiceProvider);
         })
-        .with_migrations(laravel::db::migrations!("tests/database/migrations"))
+        .with_migrations(test_migrations())
         .refresh_database()
         .create()
 }
