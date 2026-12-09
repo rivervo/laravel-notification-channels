@@ -25,7 +25,7 @@ All four channels are on by default. To compile only the ones you use, turn the 
 
 ```toml
 [dependencies]
-laravel-notification-channels = { version = "0.2", default-features = false, features = ["telegram", "twilio"] }
+laravel-notification-channels = { version = "0.3", default-features = false, features = ["telegram", "twilio"] }
 ```
 
 | Feature | Channel | Ports |
