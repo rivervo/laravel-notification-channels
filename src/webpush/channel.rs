@@ -177,10 +177,10 @@ fn encrypt(target: &Target, payload: &[u8], vapid: Option<&Vapid>) -> Result<htt
         .auth_token
         .as_deref()
         .and_then(|token| Base64UrlUnpadded::decode_vec(token.trim_end_matches('=')).ok())
-        .filter(|bytes| bytes.len() == 16)
+        .and_then(|bytes| Auth::try_from(bytes).ok())
         .ok_or("the subscription's auth token is invalid")?;
 
-    let builder = WebPushBuilder::new(endpoint, public_key, Auth::clone_from_slice(&auth));
+    let builder = WebPushBuilder::new(endpoint, public_key, auth);
     match vapid {
         Some(vapid) => builder.with_vapid(&vapid.key_pair, &vapid.subject).build(payload),
         None => builder.build(payload),

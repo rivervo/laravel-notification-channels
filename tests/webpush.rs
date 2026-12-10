@@ -18,7 +18,6 @@ use laravel_notification_channels::webpush::{
 };
 use serde_json::{Value, json};
 use web_push_native::p256::SecretKey;
-use web_push_native::p256::elliptic_curve::sec1::ToEncodedPoint as _;
 
 laravel::db::migrations!(fn test_migrations = "tests/database/migrations");
 
@@ -92,7 +91,7 @@ impl Browser {
     }
 
     fn public_key(&self) -> String {
-        Base64UrlUnpadded::encode_string(self.secret.public_key().as_affine().to_encoded_point(false).as_bytes())
+        Base64UrlUnpadded::encode_string(&self.secret.public_key().to_sec1_bytes())
     }
 
     fn auth_token(&self) -> String {
@@ -100,7 +99,7 @@ impl Browser {
     }
 
     fn decrypt(&self, body: &[u8]) -> Value {
-        let auth = web_push_native::Auth::clone_from_slice(&self.auth);
+        let auth = web_push_native::Auth::try_from(self.auth.as_slice()).expect("a 16-byte auth secret");
         let plain = web_push_native::decrypt(body.to_vec(), &self.secret, &auth).unwrap();
         serde_json::from_slice(&plain).unwrap()
     }

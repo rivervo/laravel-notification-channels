@@ -4,6 +4,10 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## Unreleased
 
+## 0.3.1 — 2026-12-10
+
+- Updated `web-push-native` to 0.6.
+
 ## 0.3.0 — 2026-12-09
 
 - Requires laravel-rust 0.3 (`laravel-rust = "0.3"`; unified database API without sqlx). The Web Push subscriptions migration takes `laravel::db::Transaction` (was `AnyTransaction`); the table layout is unchanged. Support laravel-rust 0.3, thanks @MElkmeshi, #2. See laravel-rust's upgrade guide for the application side.
