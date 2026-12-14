@@ -1,5 +1,10 @@
 {
-  "ports": "laravel-notification-channels/telegram",
+  "ports": [
+    "laravel-notification-channels/telegram",
+    "laravel-notification-channels/webpush",
+    "laravel-notification-channels/twilio",
+    "laravel-notification-channels/fcm"
+  ],
   "parity": "partial",
   "missing": [
     "Web Push: DeclarativeWebPushMessage",
