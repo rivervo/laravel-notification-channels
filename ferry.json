@@ -1,0 +1,23 @@
+{
+  "ports": "laravel-notification-channels/telegram",
+  "parity": "partial",
+  "missing": [
+    "Web Push: DeclarativeWebPushMessage",
+    "Web Push: legacy aesgcm content encoding",
+    "Web Push: VAPID_PEM_FILE",
+    "Web Push: automatic payload padding (WEBPUSH_AUTOMATIC_PADDING)",
+    "Web Push: custom table or connection (WEBPUSH_DB_TABLE, WEBPUSH_DB_CONNECTION)",
+    "Web Push: client_options",
+    "Telegram: polls, contacts, venues, dice and media groups",
+    "Telegram: TelegramRichMessage and drafts",
+    "Telegram: TelegramUpdates",
+    "Telegram: Telegram client facade for calling the Bot API directly",
+    "Telegram: view() templates",
+    "Telegram: onError callbacks",
+    "Telegram: services.telegram.http options",
+    "Telegram: dedicated setters for business_connection_id, message_effect_id, allow_paid_broadcast and similar",
+    "Twilio: TwilioContentTemplateMessage",
+    "NotificationFailed event for Telegram and Twilio",
+    "Returning the provider's response from the channel"
+  ]
+}
