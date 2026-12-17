@@ -4,7 +4,10 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## Unreleased
 
-- Supports laravel-rust 0.4: the requirement is now `>=0.3, <1`, and the `laravel-firebase` requirement is `>=0.3, <1`. Applications on laravel-rust 0.3 keep working.
+## 0.4.0 — 2026-12-17
+
+- Requires laravel-rust 0.4 (`laravel-rust = "0.4"`; array choices in validation rules, `load_where` on models, a lowercase `Ulid` type). The crate uses none of the changed APIs, so there are no code changes; see laravel-rust's upgrade guide for the application side. Support laravel-rust 0.4, thanks @MElkmeshi, #5.
+- The `fcm` feature uses laravel-firebase 0.4 (`laravel-firebase = "0.4"`), its laravel-rust 0.4 release.
 
 ## 0.3.1 — 2026-12-10
 
